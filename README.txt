@@ -1,30 +1,15 @@
-MineHub Pro - نسخه کامل‌تر دایرکتوری سرورهای Minecraft
+MineHub Pro 2.1 - PostgreSQL edition
 
-امکانات پیاده‌سازی‌شده:
-1) صفحه جزئیات اختصاصی هر سرور با کلیک روی کارت
-2) تصویر آیکون و بنر برای هر سرور
-3) نمایش نسخه Minecraft (نسخه دستی و در صورت پاسخ API نسخه شناسایی‌شده)
-4) کپی IP از صفحه جزئیات
-5) پنل مدیریت وروددار برای افزودن، ویرایش و حذف سرورها
-6) امتیازدهی ۱ تا ۵ ستاره
-7) بک‌اند Node.js + دیتابیس SQLite برای ذخیره دائمی سرورها و رأی‌ها
+Deployment overview:
+1. Create a free PostgreSQL project at Neon.
+2. Copy its connection string (keep it private).
+3. In Render, set DATABASE_URL to that connection string.
+4. Set ADMIN_PASSWORD to a unique password of at least 12 characters.
+5. Set SESSION_SECRET to a random secret of at least 32 characters.
+6. Set NODE_ENV=production. Do not set PORT; Render provides it.
+7. Build command: npm install
+8. Start command: npm start
 
-راه‌اندازی روی Windows:
-1. Node.js نسخه 18 یا جدیدتر نصب کن.
-2. ZIP را Extract کن.
-3. در پوشه پروژه CMD یا ترمینال VS Code را باز کن.
-4. دستور npm install را اجرا کن.
-5. فایل .env.example را به .env تغییر نام بده.
-6. در فایل .env مقدار ADMIN_PASSWORD و SESSION_SECRET را به مقادیر قوی و مخصوص خودت تغییر بده.
-7. دستور npm start را اجرا کن.
-8. سایت: http://localhost:3000
-9. پنل مدیریت: http://localhost:3000/admin
-
-نکات مهم:
-- رمز پیش‌فرض امن نیست؛ حتماً در .env عوضش کن و فایل .env را منتشر نکن.
-- برای میزبانی عمومی، HTTPS و SESSION_SECRET تصادفی و قوی تنظیم کن.
-- این پروژه برای اجرای واقعی عمومی نیاز به میزبانی Node.js دارد؛ باز کردن مستقیم index.html کافی نیست.
-- وضعیت سرورها از API عمومی mcsrvstat.us دریافت می‌شود؛ محدودیت یا قطعی سرویس ممکن است وضعیت را نامشخص کند.
-- فهرست نام بازیکنان فقط در صورت انتشار آن توسط API قابل نمایش است.
-- رأی‌دهی فعلاً برای هر IP در هر سرور یک بار محدود شده؛ برای جامعه بزرگ‌تر بهتر است حساب کاربری و ضدتقلب اضافه شود.
-- اطلاعات در فایل minehub.sqlite ذخیره می‌شوند. از این فایل نسخه پشتیبان تهیه کن.
+The app stores servers, votes, and admin sessions in PostgreSQL.
+Never commit a real .env file or publish DATABASE_URL, ADMIN_PASSWORD, or SESSION_SECRET.
+Neon's free plan has usage limits; monitor the current plan limits and keep a separate backup of important data.
